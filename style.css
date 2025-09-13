@@ -1,0 +1,215 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: rgba(0, 157, 255);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    font-size: 3em;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.birthday-content {
+    margin: 30px 0;
+}
+
+.cake {
+    position: relative;
+    margin: 0 auto 30px;
+    width: 200px;
+    height: 150px;
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 20px;
+    background: #ddd;
+    border-radius: 10px;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 100px;
+    background: linear-gradient(to bottom, #8B4513, #654321);
+    border-radius: 10px 10px 0 0;
+}
+
+.icing {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    background: linear-gradient(to bottom, #FFB6C1, #FFC0CB);
+    border-radius: 50%;
+}
+
+.sprinkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.sprinkle1 { background: #ff0000; top: 5px; left: 20px; }
+.sprinkle2 { background: #00ff00; top: 10px; left: 50px; }
+.sprinkle3 { background: #0000ff; top: 15px; left: 80px; }
+.sprinkle4 { background: #ffff00; top: 8px; left: 110px; }
+.sprinkle5 { background: #ff00ff; top: 12px; left: 140px; }
+.sprinkle6 { background: #00ffff; top: 6px; left: 170px; }
+.sprinkle7 { background: #ffa500; top: 18px; left: 35px; }
+.sprinkle8 { background: #800080; top: 14px; left: 155px; }
+
+.cherry {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    background: #dc143c;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cherry::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 8px;
+    background: #228b22;
+    border-radius: 2px;
+}
+
+.candle {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 40px;
+    background: #fff;
+    border-radius: 4px;
+}
+
+#candle1 { left: 30px; }
+#candle2 { left: 86px; }
+#candle3 { left: 142px; }
+
+.flame {
+    position: absolute;
+    top: -30px;
+    width: 10px;
+    height: 15px;
+    background: #ff4500;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 1s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(1.1); }
+}
+
+#flame1 { left: 26px; }
+#flame2 { left: 82px; }
+#flame3 { left: 138px; }
+
+.message {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.blow-candles {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.blow-candles:hover {
+    background: #ff5252;
+}
+
+
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff6b6b;
+    animation: fall 3s linear infinite;
+}
+
+.confetti:nth-child(odd) {
+    background: #4ecdc4;
+}
+
+.confetti:nth-child(3n) {
+    background: #ffe66d;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
